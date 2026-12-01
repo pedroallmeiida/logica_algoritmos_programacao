@@ -11,7 +11,7 @@
   <meta name="generator" content="quarto-1.4.551">
 
   <meta name="author" content="Professor: Pedro M. Almeida-Junior">
-  <title>quarto-input07283c87</title>
+  <title>quarto-inputb439a23c</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -578,6 +578,7 @@ Professor: Pedro M. Almeida-Junior
 <section class="slide level2">
 
 <h3 id="custo-da-busca-linear">Custo da Busca Linear</h3>
+<p><br></p>
 <table>
 <thead>
 <tr class="header">
@@ -609,164 +610,8 @@ Professor: Pedro M. Almeida-Junior
 </tr>
 </tbody>
 </table>
-<p>O custo é linear nas quatro estruturas. O modo de percorrer precisa respeitar as operações que cada estrutura oferece.</p>
-</section></section>
-<section>
-<section id="busca-binária" class="title-slide slide level1 center">
-<h1>Busca binária</h1>
-
-</section>
-<section class="slide level2 scrollable">
-
-<h3 id="quando-ela-pode-ser-usada">Quando ela pode ser usada?</h3>
 <p><br></p>
-<p>A busca binária descarta metade do intervalo de busca a cada comparação. Para obter custo <strong>O(log n)</strong>, são necessárias duas condições:</p>
-<ol type="1">
-<li>os valores precisam estar <strong>ordenados</strong> segundo o mesmo critério da comparação;</li>
-<li>precisamos acessar o elemento do meio diretamente em <strong>O(1)</strong>.</li>
-</ol>
-<p>Ela não substitui a busca linear em qualquer estrutura: o modo de acesso aos elementos também importa.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-binária-em-uma-lista-ordenada">Busca binária em uma lista ordenada</h3>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="kw">def</span> busca_binaria(valores, alvo):</span>
-<span id="cb6-2"><a href=""></a>    inicio <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb6-3"><a href=""></a>    fim <span class="op">=</span> <span class="bu">len</span>(valores) <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb6-4"><a href=""></a></span>
-<span id="cb6-5"><a href=""></a>    <span class="cf">while</span> inicio <span class="op">&lt;=</span> fim:</span>
-<span id="cb6-6"><a href=""></a>        meio <span class="op">=</span> (inicio <span class="op">+</span> fim) <span class="op">//</span> <span class="dv">2</span></span>
-<span id="cb6-7"><a href=""></a></span>
-<span id="cb6-8"><a href=""></a>        <span class="cf">if</span> valores[meio] <span class="op">==</span> alvo:</span>
-<span id="cb6-9"><a href=""></a>            <span class="cf">return</span> meio</span>
-<span id="cb6-10"><a href=""></a>        <span class="cf">elif</span> valores[meio] <span class="op">&lt;</span> alvo:</span>
-<span id="cb6-11"><a href=""></a>            inicio <span class="op">=</span> meio <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb6-12"><a href=""></a>        <span class="cf">else</span>:</span>
-<span id="cb6-13"><a href=""></a>            fim <span class="op">=</span> meio <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb6-14"><a href=""></a></span>
-<span id="cb6-15"><a href=""></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span></span>
-<span id="cb6-16"><a href=""></a></span>
-<span id="cb6-17"><a href=""></a></span>
-<span id="cb6-18"><a href=""></a>numeros <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">17</span>, <span class="dv">23</span>, <span class="dv">31</span>, <span class="dv">42</span>, <span class="dv">56</span>, <span class="dv">71</span>]</span>
-<span id="cb6-19"><a href=""></a><span class="bu">print</span>(busca_binaria(numeros, <span class="dv">31</span>))  <span class="co"># 5</span></span>
-<span id="cb6-20"><a href=""></a><span class="bu">print</span>(busca_binaria(numeros, <span class="dv">25</span>))  <span class="co"># -1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Esta função devolve um índice de ocorrência. Se houver valores repetidos, não há garantia de que será a primeira ocorrência.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="acompanhando-a-busca-binária">Acompanhando a busca binária</h3>
-<p>Para procurar <code>31</code> em <code>[3, 8, 12, 17, 23, 31, 42, 56, 71]</code>:</p>
-<table>
-<thead>
-<tr class="header">
-<th style="text-align: right;">Início</th>
-<th style="text-align: right;">Fim</th>
-<th style="text-align: right;">Meio</th>
-<th style="text-align: right;">Valor no meio</th>
-<th>Decisão</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">23</td>
-<td>Procurar na metade direita</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">42</td>
-<td>Procurar na metade esquerda</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">31</td>
-<td>Encontrado no índice 5</td>
-</tr>
-</tbody>
-</table>
-<p>Em cada passo, eliminamos metade das posições restantes. O custo é <strong>O(log n)</strong> comparações e <strong>O(1)</strong> espaço extra.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-binária-em-uma-pilha">Busca binária em uma pilha?</h3>
-<p><strong>Não diretamente, pela interface de pilha.</strong> Mesmo que os valores estejam ordenados, a pilha só permite acessar o topo; não podemos consultar o elemento do meio sem retirar os elementos acima dele.</p>
-<ul>
-<li>Desempilhar e usar uma pilha auxiliar permite buscar, mas o percurso continua <strong>O(n)</strong>.</li>
-<li>Copiar os valores para uma lista e então aplicar busca binária custa <strong>O(n)</strong> pela cópia, além da busca <strong>O(log n)</strong>.</li>
-</ul>
-<p>Se a implementação interna permitir acesso por índice, é possível usar busca binária nessa representação, mas isso deixa de ser uma busca baseada apenas na interface abstrata de pilha.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-binária-em-uma-fila">Busca binária em uma fila?</h3>
-<p><strong>Não diretamente, pela interface de fila.</strong> A fila dá acesso à frente, não ao elemento do meio. A ordenação, por si só, não permite descartar metade dos elementos com acesso eficiente.</p>
-<ul>
-<li>Para localizar um valor respeitando FIFO, percorremos a fila em <strong>O(n)</strong>, como na busca linear.</li>
-<li>Converter os elementos para uma lista custa <strong>O(n)</strong>; depois disso, a busca binária custa <strong>O(log n)</strong>. O custo total continua <strong>O(n)</strong>.</li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-binária-em-um-deque">Busca binária em um deque?</h3>
-<p>O deque permite acessar as duas extremidades, mas isso não significa que o acesso ao meio seja <strong>O(1)</strong>. Em Python, o acesso por índice no meio de um <code>collections.deque</code> é <strong>O(n)</strong>.</p>
-<ul>
-<li>A busca linear por percurso custa <strong>O(n)</strong>.</li>
-<li>Aplicar a lógica da busca binária usando índices no deque não garante <strong>O(log n)</strong>: cada acesso ao meio também pode custar <strong>O(n)</strong>.</li>
-<li>Converter para lista custa <strong>O(n)</strong>; somada à busca binária, a operação completa continua <strong>O(n)</strong>.</li>
-</ul>
-</section>
-<section class="slide level2">
-
-<h3 id="qual-busca-escolher">Qual busca escolher?</h3>
-<table>
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Situação</th>
-<th>Escolha recomendada</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Dados desordenados ou estrutura acessível apenas em sequência</td>
-<td>Busca linear</td>
-</tr>
-<tr class="even">
-<td>Lista ordenada com acesso direto por índice</td>
-<td>Busca binária</td>
-</tr>
-<tr class="odd">
-<td>Pilha ou fila sem acesso ao meio</td>
-<td>Busca linear</td>
-</tr>
-<tr class="even">
-<td>Deque sem acesso eficiente ao meio</td>
-<td>Busca linear</td>
-</tr>
-</tbody>
-</table>
-<p>Antes de escolher um algoritmo, verifique tanto a organização dos dados quanto as operações que a estrutura disponibiliza. Ordenar ou converter os dados também tem custo e deve entrar na análise.</p>
-</section>
-<section class="slide level2 scrollable">
-
-<h3 id="exercício">Exercício</h3>
-<p>Considere os valores <code>[4, 9, 15, 21, 28, 36, 44]</code>.</p>
-<ol type="1">
-<li>Escreva o percurso da busca linear pelo valor <code>21</code>.</li>
-<li>Acompanhe a busca binária pelo valor <code>21</code>, registrando início, fim e meio a cada passo.</li>
-<li>O que deve mudar se a lista não estiver ordenada?</li>
-<li>Explique por que converter uma fila para lista antes de buscar não torna o custo total <strong>O(log n)</strong>.</li>
-</ol>
-<p><strong>Desafio:</strong> adapte a busca linear para devolver todas as posições de um valor repetido em uma lista.</p>
+<p>Dessa forma, o custo é linear nas quatro estruturas.</p>
 <div class="quarto-auto-generated-content">
 <p><img src="Marca_UEPB.png" class="slide-logo"></p>
 <div class="footer footer-default">

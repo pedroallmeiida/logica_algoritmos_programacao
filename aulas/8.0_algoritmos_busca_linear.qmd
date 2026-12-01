@@ -1,0 +1,380 @@
+---
+title: |
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+    <img src="Marca_UEPB.png" alt="Logo UEPB" style="width:150px; height:auto;">
+    <span style="display:block;">Busca linear em estruturas lineares</span>
+  </div>
+title-slide-attributes:
+  data-background-color: "#f2f2f3"
+author: "Professor: Pedro M. Almeida-Junior"
+institute:  "Estatística e Ciência de Dados-UEPB"
+format:
+  revealjs:
+    width: 1000
+    margin: 0.1
+    logo: Marca_UEPB.png
+    theme: [default, hscroll.scss]
+    transition: slide
+    background-transition: fade
+    smaller: true
+    scrollable: true
+css: hscroll.scss
+header-includes:
+  - |
+    <style>
+      .reveal pre code {
+        font-size: 1.4em;
+      }
+    </style>
+editor:
+  markdown:
+    wrap: 72
+---
+
+------------------------------------------------------------------------
+
+### O que significa buscar?
+
+<br>
+
+Buscar é verificar se um valor está armazenado e, quando fizer sentido,
+informar sua posição.
+
+-   **Lista:** podemos retornar o índice do valor.
+-   **Pilha, fila e deque:** a posição e as operações disponíveis
+    dependem da estrutura.
+
+# Busca linear
+
+## Ideia e custo
+
+<br>
+
+A **busca linear** percorre os elementos em sequência, comparando cada
+um com o valor procurado. Ela termina quando encontra o valor ou quando
+todos os elementos foram examinados.
+
+::: fragment
+``` text
+PORTUGOL: 
+para cada elemento:
+    se elemento == valor procurado:
+        informar que encontrou
+informar que não encontrou
+```
+:::
+
+<br>
+
+::: fragment
+-   **Melhor caso:** o primeiro elemento é o procurado — **O(1)**.
+-   **Pior caso:** o valor está no final ou não está presente —
+    **O(n)**.
+-   Não exige que os elementos estejam ordenados.
+:::
+
+------------------------------------------------------------------------
+
+### Busca linear em uma lista
+
+Em uma lista, podemos percorrer os valores e devolver o índice da
+primeira ocorrência:
+
+``` python
+def busca_linear(valores, alvo):
+    for indice, valor in enumerate(valores):
+        if valor == alvo:
+            valor_encontrado = f"O valor está no índice {indice}"
+            return valor_encontrado
+    return 'nao encontrado'
+
+
+numeros = [18, 7, 25, 12, 31]
+print(busca_linear(numeros, 12))  
+print(busca_linear(numeros, 99))  
+```
+
+A busca funciona mesmo que a lista esteja desordenada. No pior caso,
+fazemos `n` comparações: **O(n)**.
+
+------------------------------------------------------------------------
+
+### Busca linear em uma pilha
+
+Na interface de uma pilha, só podemos consultar ou remover o topo. Para
+examinar todos os elementos sem perder a pilha, usamos uma pilha
+auxiliar e, ao final, restauramos a original.
+
+``` python
+def buscar_pilha(pilha, alvo):
+    auxiliar = []
+    encontrado = "Não encontrado"
+
+    while len(pilha) > 0:
+        valor = pilha.pop()
+        auxiliar.append(valor)
+
+        if valor == alvo:
+            encontrado = f"O valor encontrado está no índice {len(pilha)}"
+            break
+
+    # Restaurar a pilha original
+    while len(auxiliar) > 0:
+        valor = auxiliar.pop()
+        pilha.append(valor)
+
+    return encontrado
+
+
+pilha = [10, 20, 30]  
+print(buscar_pilha(pilha, 20))  
+print(pilha)
+```
+
+------------------------------------------------------------------------
+
+### Busca linear em uma fila
+
+Uma fila permite consultar/remover pela frente e inserir no final.
+Podemos examinar cada elemento uma vez, recolocando-o no final:
+
+``` python
+from collections import deque
+
+
+def buscar_fila(fila, alvo):
+    encontrado = False
+
+    for _ in range(len(fila)):
+        valor = fila.popleft()
+        if valor == alvo:
+            encontrado = True
+        fila.append(valor)
+
+    return encontrado
+
+
+fila = deque([10, 20, 30])
+print(buscar_fila(fila, 20))  # True
+print(fila)                   # deque([10, 20, 30])
+```
+
+O percurso faz **O(n)** operações, usa **O(1)** espaço extra e mantém a
+ordem da fila.
+
+------------------------------------------------------------------------
+
+### Busca linear em um deque
+
+Como o deque permite percorrer seus elementos, podemos procurar sem
+remover nem alterar valores:
+
+``` python
+ffrom collections import deque
+
+def buscar_deque_bidirecional(deques, alvo):
+    auxiliar_esq = deque()
+    auxiliar_dir = deque()
+
+    ## indices iniciais e finais do deque
+    esquerda = 0
+    direita = len(deques) - 1
+    encontrado = "Não encontrado"
+
+    while len(deques) > 0:
+
+        # Busca pela esquerda
+        valor = deques.popleft()
+        auxiliar_esq.append(valor)
+
+        if valor == alvo:
+            encontrado = f"O valor está no índice {esquerda}"
+            break
+
+        esquerda += 1
+
+        # Verificar se ainda existem elementos
+        if len(deques) == 0:
+            break
+
+        # Busca pela direita
+        valor = deques.pop()
+        auxiliar_dir.append(valor)
+
+        if valor == alvo:
+            encontrado = f"O valor está no índice {direita}"
+            break
+
+        direita -= 1
+
+    # Restaurar a extremidade esquerda
+    while len(auxiliar_esq) > 0:
+        deques.appendleft(auxiliar_esq.pop())
+
+    # Restaurar a extremidade direita
+    while len(auxiliar_dir) > 0:
+        deques.append(auxiliar_dir.pop())
+
+    return encontrado
+
+
+numeros = deque([10, 20, 30, 40])
+print(buscar_deque(numeros, 30))  
+print(numeros)                    
+```
+
+O percurso é **O(n)** e não altera o deque. O índice retornado é contado
+a partir do início.
+
+------------------------------------------------------------------------
+
+### Custo da Busca Linear
+
+| Estrutura | Como percorrer sem perder os dados        | Custo |
+|-----------|-------------------------------------------|-------|
+| Lista     | Percorrer os índices/valores              | O(n)  |
+| Pilha     | Desempilhar para uma auxiliar e restaurar | O(n)  |
+| Fila      | Retirar da frente e recolocar no final    | O(n)  |
+| Deque     | Percorrer os valores                      | O(n)  |
+
+O custo é linear nas quatro estruturas. O modo de percorrer precisa
+respeitar as operações que cada estrutura oferece.
+
+# Busca binária
+
+------------------------------------------------------------------------
+
+### Quando ela pode ser usada?
+
+<br>
+
+A busca binária descarta metade do intervalo de busca a cada comparação.
+Para obter custo **O(log n)**, são necessárias duas condições:
+
+1.  os valores precisam estar **ordenados** segundo o mesmo critério da
+    comparação;
+2.  precisamos acessar o elemento do meio diretamente em **O(1)**.
+
+Ela não substitui a busca linear em qualquer estrutura: o modo de acesso
+aos elementos também importa.
+
+------------------------------------------------------------------------
+
+### Busca binária em uma lista ordenada
+
+``` python
+def busca_binaria(valores, alvo):
+    inicio = 0
+    fim = len(valores) - 1
+
+    while inicio <= fim:
+        meio = (inicio + fim) // 2
+
+        if valores[meio] == alvo:
+            return meio
+        elif valores[meio] < alvo:
+            inicio = meio + 1
+        else:
+            fim = meio - 1
+
+    return -1
+
+
+numeros = [3, 8, 12, 17, 23, 31, 42, 56, 71]
+print(busca_binaria(numeros, 31))  # 5
+print(busca_binaria(numeros, 25))  # -1
+```
+
+Esta função devolve um índice de ocorrência. Se houver valores
+repetidos, não há garantia de que será a primeira ocorrência.
+
+------------------------------------------------------------------------
+
+### Acompanhando a busca binária
+
+Para procurar `31` em `[3, 8, 12, 17, 23, 31, 42, 56, 71]`:
+
+| Início | Fim | Meio | Valor no meio | Decisão                     |
+|-------:|----:|-----:|--------------:|-----------------------------|
+|      0 |   8 |    4 |            23 | Procurar na metade direita  |
+|      5 |   8 |    6 |            42 | Procurar na metade esquerda |
+|      5 |   5 |    5 |            31 | Encontrado no índice 5      |
+
+Em cada passo, eliminamos metade das posições restantes. O custo é
+**O(log n)** comparações e **O(1)** espaço extra.
+
+------------------------------------------------------------------------
+
+### Busca binária em uma pilha?
+
+**Não diretamente, pela interface de pilha.** Mesmo que os valores
+estejam ordenados, a pilha só permite acessar o topo; não podemos
+consultar o elemento do meio sem retirar os elementos acima dele.
+
+-   Desempilhar e usar uma pilha auxiliar permite buscar, mas o percurso
+    continua **O(n)**.
+-   Copiar os valores para uma lista e então aplicar busca binária custa
+    **O(n)** pela cópia, além da busca **O(log n)**.
+
+Se a implementação interna permitir acesso por índice, é possível usar
+busca binária nessa representação, mas isso deixa de ser uma busca
+baseada apenas na interface abstrata de pilha.
+
+------------------------------------------------------------------------
+
+### Busca binária em uma fila?
+
+**Não diretamente, pela interface de fila.** A fila dá acesso à frente,
+não ao elemento do meio. A ordenação, por si só, não permite descartar
+metade dos elementos com acesso eficiente.
+
+-   Para localizar um valor respeitando FIFO, percorremos a fila em
+    **O(n)**, como na busca linear.
+-   Converter os elementos para uma lista custa **O(n)**; depois disso,
+    a busca binária custa **O(log n)**. O custo total continua **O(n)**.
+
+------------------------------------------------------------------------
+
+### Busca binária em um deque?
+
+O deque permite acessar as duas extremidades, mas isso não significa que
+o acesso ao meio seja **O(1)**. Em Python, o acesso por índice no meio
+de um `collections.deque` é **O(n)**.
+
+-   A busca linear por percurso custa **O(n)**.
+-   Aplicar a lógica da busca binária usando índices no deque não
+    garante **O(log n)**: cada acesso ao meio também pode custar
+    **O(n)**.
+-   Converter para lista custa **O(n)**; somada à busca binária, a
+    operação completa continua **O(n)**.
+
+------------------------------------------------------------------------
+
+### Qual busca escolher?
+
+| Situação                                                      | Escolha recomendada |
+|------------------------------------|------------------------------------|
+| Dados desordenados ou estrutura acessível apenas em sequência | Busca linear        |
+| Lista ordenada com acesso direto por índice                   | Busca binária       |
+| Pilha ou fila sem acesso ao meio                              | Busca linear        |
+| Deque sem acesso eficiente ao meio                            | Busca linear        |
+
+Antes de escolher um algoritmo, verifique tanto a organização dos dados
+quanto as operações que a estrutura disponibiliza. Ordenar ou converter
+os dados também tem custo e deve entrar na análise.
+
+------------------------------------------------------------------------
+
+### Exercício
+
+Considere os valores `[4, 9, 15, 21, 28, 36, 44]`.
+
+1.  Escreva o percurso da busca linear pelo valor `21`.
+2.  Acompanhe a busca binária pelo valor `21`, registrando início, fim e
+    meio a cada passo.
+3.  O que deve mudar se a lista não estiver ordenada?
+4.  Explique por que converter uma fila para lista antes de buscar não
+    torna o custo total **O(log n)**.
+
+**Desafio:** adapte a busca linear para devolver todas as posições de um
+valor repetido em uma lista.

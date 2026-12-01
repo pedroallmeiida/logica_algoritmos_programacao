@@ -1,0 +1,354 @@
+---
+title: |
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;">
+    <img src="Marca_UEPB.png" alt="Logo UEPB" style="width:150px; height:auto;">
+    <span style="display:block;">Algoritmos de ordenação em estruturas lineares</span>
+  </div>
+title-slide-attributes:
+  data-background-color: "#f2f2f3"
+author: "Professor: Pedro M. Almeida-Junior"
+institute:  "Estatística e Ciência de Dados-UEPB"
+format:
+  revealjs:
+    width: 1000
+    margin: 0.1
+    logo: Marca_UEPB.png
+    theme: [default, hscroll.scss]
+    transition: slide
+    background-transition: fade
+    smaller: true
+    scrollable: true
+css: hscroll.scss
+header-includes:
+  - |
+    <style>
+      .reveal pre code {
+        font-size: 1.5em;
+      }
+    </style>
+editor:
+  markdown:
+    wrap: 72
+---
+
+------------------------------------------------------------------------
+
+## Algoritmos de ordenação
+
+### Objetivos da aula
+
+Ao final, você deverá ser capaz de:
+
+-   explicar por que e quando ordenar dados;
+-   implementar bubble sort, selection sort e insertion sort em listas;
+-   comparar os custos e as características desses algoritmos;
+-   adaptar a ordenação às operações de pilhas, filas e deques;
+-   reconhecer quando uma conversão de estrutura tem custo adicional.
+
+------------------------------------------------------------------------
+
+### O que é ordenar?
+
+Ordenar é reorganizar os elementos segundo um critério, por exemplo, em
+ordem crescente ou decrescente.
+
+``` text
+[8, 3, 6, 1]  ->  [1, 3, 6, 8]
+```
+
+Ordenar pode facilitar tarefas como exibir dados, encontrar extremos e
+realizar uma busca binária. Porém, a busca binária só é adequada depois
+que os dados estão ordenados, e ordenar também tem um custo.
+
+------------------------------------------------------------------------
+
+### Ordenação e estruturas lineares
+
+Os algoritmos de ordenação precisam comparar elementos e reorganizá-los.
+O modo de fazer isso depende das operações disponíveis:
+
+-   **Lista:** acesso por índice e troca de posições.
+-   **Pilha:** acesso apenas ao topo; pode ser necessário usar uma pilha
+    auxiliar.
+-   **Fila:** remoção pela frente e inserção no final.
+-   **Deque:** inserção e remoção nas duas extremidades; o acesso ao meio
+    não é constante em `collections.deque`.
+
+Ordenar uma pilha ou fila também muda a ordem em que os elementos serão
+removidos. Faça isso apenas quando o problema permitir essa mudança.
+
+------------------------------------------------------------------------
+
+## Ordenação em listas
+
+### Bubble sort
+
+O bubble sort compara pares vizinhos e troca os elementos quando estão
+na ordem errada. Ao fim de cada passagem, o maior valor ainda não
+posicionado chega ao final.
+
+``` python
+def bubble_sort(valores):
+    for fim in range(len(valores) - 1, 0, -1):
+        houve_troca = False
+
+        for indice in range(fim):
+            if valores[indice] > valores[indice + 1]:
+                valores[indice], valores[indice + 1] = (
+                    valores[indice + 1],
+                    valores[indice],
+                )
+                houve_troca = True
+
+        if not houve_troca:
+            break
+
+    return valores
+
+
+numeros = [5, 2, 4, 1]
+print(bubble_sort(numeros))  # [1, 2, 4, 5]
+```
+
+É estável e ordena a lista no próprio lugar. No pior caso, realiza
+**O(n²)** comparações; se a lista já estiver ordenada, a otimização
+permite **O(n)**.
+
+------------------------------------------------------------------------
+
+### Selection sort
+
+O selection sort procura o menor elemento da parte ainda não ordenada e
+o coloca na próxima posição:
+
+``` python
+def selection_sort(valores):
+    for inicio in range(len(valores) - 1):
+        indice_menor = inicio
+
+        for indice in range(inicio + 1, len(valores)):
+            if valores[indice] < valores[indice_menor]:
+                indice_menor = indice
+
+        valores[inicio], valores[indice_menor] = (
+            valores[indice_menor],
+            valores[inicio],
+        )
+
+    return valores
+
+
+numeros = [5, 2, 4, 1]
+print(selection_sort(numeros))  # [1, 2, 4, 5]
+```
+
+Faz **O(n²)** comparações mesmo quando a lista já está ordenada. Faz no
+máximo **O(n)** trocas e usa **O(1)** espaço extra. A implementação não é
+estável em geral.
+
+------------------------------------------------------------------------
+
+### Insertion sort
+
+O insertion sort mantém uma parte ordenada à esquerda e insere nela cada
+novo elemento, deslocando os maiores:
+
+``` python
+def insertion_sort(valores):
+    for indice in range(1, len(valores)):
+        atual = valores[indice]
+        anterior = indice - 1
+
+        while anterior >= 0 and valores[anterior] > atual:
+            valores[anterior + 1] = valores[anterior]
+            anterior -= 1
+
+        valores[anterior + 1] = atual
+
+    return valores
+
+
+numeros = [5, 2, 4, 1]
+print(insertion_sort(numeros))  # [1, 2, 4, 5]
+```
+
+É estável e usa **O(1)** espaço extra. Seu melhor caso é **O(n)**, quando
+os dados já estão ordenados; o pior caso é **O(n²)**.
+
+------------------------------------------------------------------------
+
+### Comparando os algoritmos
+
+| Algoritmo | Melhor caso | Pior caso | Estável? | Espaço extra |
+|---|---:|---:|---|---:|
+| Bubble sort otimizado | O(n) | O(n²) | Sim | O(1) |
+| Selection sort | O(n²) | O(n²) | Não, em geral | O(1) |
+| Insertion sort | O(n) | O(n²) | Sim | O(1) |
+
+Os três são úteis para aprender e para entradas pequenas. Para conjuntos
+grandes, os algoritmos quadráticos podem ficar lentos.
+
+------------------------------------------------------------------------
+
+### Ordenação pronta em Python
+
+Em programas reais, prefira os recursos da linguagem, a menos que haja
+um motivo para implementar o algoritmo manualmente:
+
+``` python
+numeros = [5, 2, 4, 1]
+
+ordenados = sorted(numeros)  # cria outra lista
+numeros.sort()               # altera a lista original
+
+print(ordenados)  # [1, 2, 4, 5]
+print(numeros)    # [1, 2, 4, 5]
+```
+
+O `sorted` e o método `list.sort` usam Timsort, com tempo **O(n log n)**
+no caso geral. Eles preservam a ordem relativa de elementos iguais.
+
+------------------------------------------------------------------------
+
+## Ordenação em pilhas
+
+### Ordenando uma pilha com uma auxiliar
+
+Como a pilha só permite acessar o topo, usamos uma segunda pilha para
+inserir cada elemento na posição correta. Neste exemplo, o final da
+lista representa o topo; ao terminar, o maior elemento fica no topo.
+
+``` python
+def ordenar_pilha(pilha):
+    auxiliar = []
+
+    while pilha:
+        atual = pilha.pop()
+
+        while auxiliar and auxiliar[-1] > atual:
+            pilha.append(auxiliar.pop())
+
+        auxiliar.append(atual)
+
+    pilha.extend(auxiliar)
+    return pilha
+
+
+pilha = [4, 1, 3, 2]
+print(ordenar_pilha(pilha))  # [1, 2, 3, 4]
+```
+
+Usa **O(n²)** operações no pior caso e **O(n)** espaço auxiliar. A
+pilha é reorganizada; seu topo passa a ser o maior valor.
+
+------------------------------------------------------------------------
+
+## Ordenação em filas
+
+### Selection sort usando operações de fila
+
+Podemos repetir a seleção do menor valor: percorremos a fila com
+`popleft` e `append`, retiramos uma ocorrência do menor e a colocamos em
+uma fila auxiliar. Ao final, devolvemos os elementos ordenados à fila.
+
+``` python
+from collections import deque
+
+
+def ordenar_fila(fila):
+    ordenada = deque()
+
+    while fila:
+        tamanho = len(fila)
+        menor = fila.popleft()
+        fila.append(menor)
+
+        for _ in range(tamanho - 1):
+            valor = fila.popleft()
+            if valor < menor:
+                menor = valor
+            fila.append(valor)
+
+        removido = False
+        for _ in range(tamanho):
+            valor = fila.popleft()
+            if not removido and valor == menor:
+                removido = True
+            else:
+                fila.append(valor)
+
+        ordenada.append(menor)
+
+    fila.extend(ordenada)
+    return fila
+
+
+fila = deque([4, 1, 3, 2])
+print(ordenar_fila(fila))  # deque([1, 2, 3, 4])
+```
+
+O algoritmo usa **O(n²)** operações e **O(n)** espaço auxiliar. A fila
+termina ordenada, mas a ordem FIFO original foi alterada.
+
+------------------------------------------------------------------------
+
+## Ordenação em deques
+
+### Ordenando um deque
+
+O deque permite alterar as duas extremidades, mas não oferece acesso
+eficiente ao meio para os algoritmos que dependem de índices. Uma opção
+simples é ordenar uma lista temporária e reconstruir o deque:
+
+``` python
+from collections import deque
+
+
+def ordenar_deque(valores):
+    ordenados = sorted(valores)
+    valores.clear()
+    valores.extend(ordenados)
+    return valores
+
+
+numeros = deque([4, 1, 3, 2])
+print(ordenar_deque(numeros))  # deque([1, 2, 3, 4])
+```
+
+A conversão e a reconstrução custam **O(n)**; a ordenação pronta custa
+**O(n log n)** no caso geral. O custo total permanece **O(n log n)** e
+há espaço extra **O(n)**. A ordem original do deque é substituída.
+
+------------------------------------------------------------------------
+
+### Qual estratégia usar?
+
+| Estrutura | Estratégia didática | Observação |
+|---|---|---|
+| Lista | Bubble, selection ou insertion sort | Acesso por índice permite trocar e deslocar valores |
+| Pilha | Usar uma pilha auxiliar | Só o topo está diretamente acessível |
+| Fila | Selecionar mínimos com uma fila auxiliar | A ordem FIFO é alterada |
+| Deque | Converter para lista, ordenar e reconstruir | Acesso ao meio do deque não é **O(1)** |
+
+Não escolha o algoritmo apenas pelo nome: considere o tamanho da entrada,
+as operações disponíveis, o espaço auxiliar e se a mudança na ordem é
+aceitável.
+
+------------------------------------------------------------------------
+
+### Exercício
+
+Considere a sequência `[7, 3, 5, 2]`.
+
+1. Mostre o estado da lista após cada passagem do bubble sort.
+2. Mostre quais valores são comparados na primeira passagem do selection
+   sort.
+3. Execute insertion sort em `[2, 3, 5, 7]`. Quantos deslocamentos são
+   necessários?
+4. Ordene uma pilha e identifique qual valor ficará no topo.
+5. Explique por que converter um deque para lista tem custo, mesmo que a
+   ordenação escolhida seja rápida.
+
+**Desafio:** adapte um dos algoritmos para ordenar os valores em ordem
+decrescente.
+

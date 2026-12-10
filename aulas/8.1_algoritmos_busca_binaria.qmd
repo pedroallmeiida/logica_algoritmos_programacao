@@ -31,30 +31,100 @@ editor:
     wrap: 72
 ---
 
-------------------------------------------------------------------------
-
 
 # Busca binária
 
-------------------------------------------------------------------------
 
-### Quando ela pode ser usada?
+## Porque usar a busca binária ?
 
 <br>
 
-A busca binária descarta metade do intervalo de busca a cada comparação.
-Para obter custo **O(log n)**, são necessárias duas condições:
+::: fragment
+**Pergunta 1:** Será que existe uma forma mais eficiente de buscar um determinado valor em uma estrutura de dados do que percorrer toda a estrutura ?
+:::
 
-1.  os valores precisam estar **ordenados** segundo o mesmo critério da
-    comparação;
+<br>
+
+::: fragment
+**Pergunta 2:** Será que conseguimos ter algum ganho de eficiência se ordenarmos a estrutura de dados ?
+:::
+
+<br>
+
+::: fragment
+Essas são as principais motivações para utilizar o que chamamos de **busca binária**. 
+:::
+
+---
+
+### Qual a ideia da Busca Binária ?
+
+<br>
+
+- Buscar ordenar os dados para facilitar a comparação dos valores na estrutura de dados.  
+
+<br>
+
+
+- Reduzir a complexidade da busca de valores
+
+
+## Exemplo de Busca binária 
+
+![](figuras/busca_binaria_direita.png){width="100%" height="auto"}
+
+## Exemplo de Busca binária 
+
+![](figuras/busca_binaria_esquerda.png){width="100%" height="auto"}
+
+
+---
+
+### Quando usar a Busca Binária ?
+
+<br>
+::: fragment
+- A busca binária descarta metade do intervalo de busca a cada comparação. Dessa forma, buscamos reduzir drásticamente a complexidade da busca de valores em estruturas de dados ordenadas. 
+:::
+
+::: fragment
+- Para obter custo **O(log n)**, são necessárias duas condições:
+
+1.  Os valores precisam estar **ordenados** segundo o mesmo critério da comparação;
 2.  precisamos acessar o elemento do meio diretamente em **O(1)**.
+:::
 
-Ela não substitui a busca linear em qualquer estrutura: o modo de acesso
-aos elementos também importa.
+<br>
 
-------------------------------------------------------------------------
+::: fragment
+**Observação:** Ela não substitui a busca linear em qualquer estrutura: o modo de acesso aos elementos também importa.
+::: 
+
+---
+
+### Algoritmo da Busca Binária 
+
+<br>
+
+1. Comece com a lista ordenada inteira como intervalo de busca.
+
+2. Encontre o elemento que está no meio desse intervalo.
+
+3. Compare o elemento do meio com o valor procurado:
+
+    - Se forem iguais, o valor foi encontrado.
+    - Se o valor procurado for maior, continue a busca na metade à direita.
+    - Se for menor, continue na metade à esquerda.
+
+4. Repita o processo com a metade escolhida, até encontrar o valor. 
+
+5. Se o intervalo ficar vazio, o valor não está na lista.
+
+--- 
 
 ### Busca binária em uma lista ordenada
+
+<br>
 
 ``` python
 def busca_binaria(valores, alvo):
@@ -71,22 +141,25 @@ def busca_binaria(valores, alvo):
         else:
             fim = meio - 1
 
-    return -1
+    return "Valor não encontrado" 
 
-
-numeros = [3, 8, 12, 17, 23, 31, 42, 56, 71]
-print(busca_binaria(numeros, 31))  # 5
-print(busca_binaria(numeros, 25))  # -1
+## aplicando a funcao
+numeros = [3, 8, 12, 17, 23, 31]
+print(busca_binaria(numeros, 31)) 
+print(busca_binaria(numeros, 55)) 
 ```
-
-Esta função devolve um índice de ocorrência. Se houver valores
-repetidos, não há garantia de que será a primeira ocorrência.
 
 ------------------------------------------------------------------------
 
 ### Acompanhando a busca binária
 
+<br>
+
+::: fragment
 Para procurar `31` em `[3, 8, 12, 17, 23, 31, 42, 56, 71]`:
+:::
+
+<br>
 
 | Início | Fim | Meio | Valor no meio | Decisão                     |
 |-------:|----:|-----:|--------------:|-----------------------------|
@@ -94,57 +167,73 @@ Para procurar `31` em `[3, 8, 12, 17, 23, 31, 42, 56, 71]`:
 |      5 |   8 |    6 |            42 | Procurar na metade esquerda |
 |      5 |   5 |    5 |            31 | Encontrado no índice 5      |
 
-Em cada passo, eliminamos metade das posições restantes. O custo é
-**O(log n)** comparações e **O(1)** espaço extra.
+<br>
+
+Em cada passo, eliminamos metade das posições restantes. O custo é **O(log n)** comparações e **O(1)** espaço extra.
 
 ------------------------------------------------------------------------
 
 ### Busca binária em uma pilha?
 
+<br>
+
+::: fragment
 **Não diretamente, pela interface de pilha.** Mesmo que os valores
 estejam ordenados, a pilha só permite acessar o topo; não podemos
 consultar o elemento do meio sem retirar os elementos acima dele.
+:::
 
--   Desempilhar e usar uma pilha auxiliar permite buscar, mas o percurso
-    continua **O(n)**.
--   Copiar os valores para uma lista e então aplicar busca binária custa
-    **O(n)** pela cópia, além da busca **O(log n)**.
+::: fragment
+-   Desempilhar e usar uma pilha auxiliar permite buscar, mas o percurso continua **O(n)**.
+-   Copiar os valores para uma lista e então aplicar busca binária custa **O(n)** pela cópia, além da busca **O(log n)**.
+:::
 
-Se a implementação interna permitir acesso por índice, é possível usar
-busca binária nessa representação, mas isso deixa de ser uma busca
-baseada apenas na interface abstrata de pilha.
 
-------------------------------------------------------------------------
+---
 
 ### Busca binária em uma fila?
 
+<br>
+
+::: fragment
 **Não diretamente, pela interface de fila.** A fila dá acesso à frente,
 não ao elemento do meio. A ordenação, por si só, não permite descartar
 metade dos elementos com acesso eficiente.
+:::
 
+::: fragment
 -   Para localizar um valor respeitando FIFO, percorremos a fila em
     **O(n)**, como na busca linear.
 -   Converter os elementos para uma lista custa **O(n)**; depois disso,
     a busca binária custa **O(log n)**. O custo total continua **O(n)**.
+:::
 
-------------------------------------------------------------------------
+---
 
 ### Busca binária em um deque?
 
+<br>
+
+::: fragment
 O deque permite acessar as duas extremidades, mas isso não significa que
 o acesso ao meio seja **O(1)**. Em Python, o acesso por índice no meio
 de um `collections.deque` é **O(n)**.
+:::
 
+::: fragment
 -   A busca linear por percurso custa **O(n)**.
 -   Aplicar a lógica da busca binária usando índices no deque não
     garante **O(log n)**: cada acesso ao meio também pode custar
     **O(n)**.
 -   Converter para lista custa **O(n)**; somada à busca binária, a
     operação completa continua **O(n)**.
+:::
 
-------------------------------------------------------------------------
+---
 
 ### Qual busca escolher?
+
+<br>
 
 | Situação                                                      | Escolha recomendada |
 |------------------------------------|------------------------------------|
@@ -152,6 +241,8 @@ de um `collections.deque` é **O(n)**.
 | Lista ordenada com acesso direto por índice                   | Busca binária       |
 | Pilha ou fila sem acesso ao meio                              | Busca linear        |
 | Deque sem acesso eficiente ao meio                            | Busca linear        |
+
+<br>
 
 Antes de escolher um algoritmo, verifique tanto a organização dos dados
 quanto as operações que a estrutura disponibiliza. Ordenar ou converter
@@ -161,14 +252,10 @@ os dados também tem custo e deve entrar na análise.
 
 ### Exercício
 
-Considere os valores `[4, 9, 15, 21, 28, 36, 44]`.
+<br>
 
-1.  Escreva o percurso da busca linear pelo valor `21`.
-2.  Acompanhe a busca binária pelo valor `21`, registrando início, fim e
-    meio a cada passo.
-3.  O que deve mudar se a lista não estiver ordenada?
-4.  Explique por que converter uma fila para lista antes de buscar não
-    torna o custo total **O(log n)**.
+Considere os valores `[4, 9, 15, 21, 28, 36, 44, 47,53,56,77]`.
 
-**Desafio:** adapte a busca linear para devolver todas as posições de um
-valor repetido em uma lista.
+1.  Escreva o percurso da busca linear pelo valor `21` e acompanhe a busca binária pelo valor `21`, registrando início, fim e meio a cada passo.
+2.  O que deve mudar se a lista não estiver ordenada?
+3.  Explique por que converter uma fila para lista antes de buscar não torna o custo total **O(log n)**.

@@ -11,7 +11,7 @@
   <meta name="generator" content="quarto-1.4.551">
 
   <meta name="author" content="Professor: Pedro M. Almeida-Junior">
-  <title>quarto-input88a506a9</title>
+  <title>quarto-input3cec4b2d</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -414,248 +414,114 @@ Professor: Pedro M. Almeida-Junior
 </div>
 
 </section>
-<section class="slide level2">
-
-<h3 id="o-que-significa-buscar">O que significa buscar?</h3>
-<p><br></p>
-<p>Buscar é verificar se um valor está armazenado e, quando fizer sentido, informar sua posição.</p>
-<ul>
-<li><strong>Lista:</strong> podemos retornar o índice do valor.</li>
-<li><strong>Pilha, fila e deque:</strong> a posição e as operações disponíveis dependem da estrutura.</li>
-</ul>
-</section>
-<section>
-<section id="busca-linear" class="title-slide slide level1 center">
-<h1>Busca linear</h1>
-
-</section>
-<section id="ideia-e-custo" class="slide level2">
-<h2>Ideia e custo</h2>
-<p><br></p>
-<p>A <strong>busca linear</strong> percorre os elementos em sequência, comparando cada um com o valor procurado. Ela termina quando encontra o valor ou quando todos os elementos foram examinados.</p>
-<div class="fragment">
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href=""></a>PORTUGOL: </span>
-<span id="cb1-2"><a href=""></a>para cada elemento:</span>
-<span id="cb1-3"><a href=""></a>    se elemento == valor procurado:</span>
-<span id="cb1-4"><a href=""></a>        informar que encontrou</span>
-<span id="cb1-5"><a href=""></a>informar que não encontrou</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><br></p>
-<div class="fragment">
-<ul>
-<li><strong>Melhor caso:</strong> o primeiro elemento é o procurado — <strong>O(1)</strong>.</li>
-<li><strong>Pior caso:</strong> o valor está no final ou não está presente — <strong>O(n)</strong>.</li>
-<li>Não exige que os elementos estejam ordenados.</li>
-</ul>
-</div>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-linear-em-uma-lista">Busca linear em uma lista</h3>
-<p>Em uma lista, podemos percorrer os valores e devolver o índice da primeira ocorrência:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a><span class="kw">def</span> busca_linear(valores, alvo):</span>
-<span id="cb2-2"><a href=""></a>    <span class="cf">for</span> indice, valor <span class="kw">in</span> <span class="bu">enumerate</span>(valores):</span>
-<span id="cb2-3"><a href=""></a>        <span class="cf">if</span> valor <span class="op">==</span> alvo:</span>
-<span id="cb2-4"><a href=""></a>            valor_encontrado <span class="op">=</span> <span class="ss">f"O valor está no índice </span><span class="sc">{</span>indice<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb2-5"><a href=""></a>            <span class="cf">return</span> valor_encontrado</span>
-<span id="cb2-6"><a href=""></a>    <span class="cf">return</span> <span class="st">'nao encontrado'</span></span>
-<span id="cb2-7"><a href=""></a></span>
-<span id="cb2-8"><a href=""></a></span>
-<span id="cb2-9"><a href=""></a>numeros <span class="op">=</span> [<span class="dv">18</span>, <span class="dv">7</span>, <span class="dv">25</span>, <span class="dv">12</span>, <span class="dv">31</span>]</span>
-<span id="cb2-10"><a href=""></a><span class="bu">print</span>(busca_linear(numeros, <span class="dv">12</span>))  </span>
-<span id="cb2-11"><a href=""></a><span class="bu">print</span>(busca_linear(numeros, <span class="dv">99</span>))  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>A busca funciona mesmo que a lista esteja desordenada. No pior caso, fazemos <code>n</code> comparações: <strong>O(n)</strong>.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-linear-em-uma-pilha">Busca linear em uma pilha</h3>
-<p>Na interface de uma pilha, só podemos consultar ou remover o topo. Para examinar todos os elementos sem perder a pilha, usamos uma pilha auxiliar e, ao final, restauramos a original.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a><span class="kw">def</span> buscar_pilha(pilha, alvo):</span>
-<span id="cb3-2"><a href=""></a>    auxiliar <span class="op">=</span> []</span>
-<span id="cb3-3"><a href=""></a>    encontrado <span class="op">=</span> <span class="st">"Não encontrado"</span></span>
-<span id="cb3-4"><a href=""></a></span>
-<span id="cb3-5"><a href=""></a>    <span class="cf">while</span> <span class="bu">len</span>(pilha) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb3-6"><a href=""></a>        valor <span class="op">=</span> pilha.pop()</span>
-<span id="cb3-7"><a href=""></a>        auxiliar.append(valor)</span>
-<span id="cb3-8"><a href=""></a></span>
-<span id="cb3-9"><a href=""></a>        <span class="cf">if</span> valor <span class="op">==</span> alvo:</span>
-<span id="cb3-10"><a href=""></a>            encontrado <span class="op">=</span> <span class="ss">f"O valor encontrado está no índice </span><span class="sc">{</span><span class="bu">len</span>(pilha)<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb3-11"><a href=""></a>            <span class="cf">break</span></span>
-<span id="cb3-12"><a href=""></a></span>
-<span id="cb3-13"><a href=""></a>    <span class="co"># Restaurar a pilha original</span></span>
-<span id="cb3-14"><a href=""></a>    <span class="cf">while</span> <span class="bu">len</span>(auxiliar) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb3-15"><a href=""></a>        valor <span class="op">=</span> auxiliar.pop()</span>
-<span id="cb3-16"><a href=""></a>        pilha.append(valor)</span>
-<span id="cb3-17"><a href=""></a></span>
-<span id="cb3-18"><a href=""></a>    <span class="cf">return</span> encontrado</span>
-<span id="cb3-19"><a href=""></a></span>
-<span id="cb3-20"><a href=""></a></span>
-<span id="cb3-21"><a href=""></a>pilha <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>]  </span>
-<span id="cb3-22"><a href=""></a><span class="bu">print</span>(buscar_pilha(pilha, <span class="dv">20</span>))  </span>
-<span id="cb3-23"><a href=""></a><span class="bu">print</span>(pilha)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-linear-em-uma-fila">Busca linear em uma fila</h3>
-<p>Uma fila permite consultar/remover pela frente e inserir no final. Podemos examinar cada elemento uma vez, recolocando-o no final:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
-<span id="cb4-2"><a href=""></a></span>
-<span id="cb4-3"><a href=""></a></span>
-<span id="cb4-4"><a href=""></a><span class="kw">def</span> buscar_fila(fila, alvo):</span>
-<span id="cb4-5"><a href=""></a>    encontrado <span class="op">=</span> <span class="va">False</span></span>
-<span id="cb4-6"><a href=""></a></span>
-<span id="cb4-7"><a href=""></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(fila)):</span>
-<span id="cb4-8"><a href=""></a>        valor <span class="op">=</span> fila.popleft()</span>
-<span id="cb4-9"><a href=""></a>        <span class="cf">if</span> valor <span class="op">==</span> alvo:</span>
-<span id="cb4-10"><a href=""></a>            encontrado <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb4-11"><a href=""></a>        fila.append(valor)</span>
-<span id="cb4-12"><a href=""></a></span>
-<span id="cb4-13"><a href=""></a>    <span class="cf">return</span> encontrado</span>
-<span id="cb4-14"><a href=""></a></span>
-<span id="cb4-15"><a href=""></a></span>
-<span id="cb4-16"><a href=""></a>fila <span class="op">=</span> deque([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>])</span>
-<span id="cb4-17"><a href=""></a><span class="bu">print</span>(buscar_fila(fila, <span class="dv">20</span>))  <span class="co"># True</span></span>
-<span id="cb4-18"><a href=""></a><span class="bu">print</span>(fila)                   <span class="co"># deque([10, 20, 30])</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>O percurso faz <strong>O(n)</strong> operações, usa <strong>O(1)</strong> espaço extra e mantém a ordem da fila.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="busca-linear-em-um-deque">Busca linear em um deque</h3>
-<p>Como o deque permite percorrer seus elementos, podemos procurar sem remover nem alterar valores:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href=""></a>ffrom collections <span class="im">import</span> deque</span>
-<span id="cb5-2"><a href=""></a></span>
-<span id="cb5-3"><a href=""></a><span class="kw">def</span> buscar_deque_bidirecional(deques, alvo):</span>
-<span id="cb5-4"><a href=""></a>    auxiliar_esq <span class="op">=</span> deque()</span>
-<span id="cb5-5"><a href=""></a>    auxiliar_dir <span class="op">=</span> deque()</span>
-<span id="cb5-6"><a href=""></a></span>
-<span id="cb5-7"><a href=""></a>    <span class="co">## indices iniciais e finais do deque</span></span>
-<span id="cb5-8"><a href=""></a>    esquerda <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb5-9"><a href=""></a>    direita <span class="op">=</span> <span class="bu">len</span>(deques) <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb5-10"><a href=""></a>    encontrado <span class="op">=</span> <span class="st">"Não encontrado"</span></span>
-<span id="cb5-11"><a href=""></a></span>
-<span id="cb5-12"><a href=""></a>    <span class="cf">while</span> <span class="bu">len</span>(deques) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb5-13"><a href=""></a></span>
-<span id="cb5-14"><a href=""></a>        <span class="co"># Busca pela esquerda</span></span>
-<span id="cb5-15"><a href=""></a>        valor <span class="op">=</span> deques.popleft()</span>
-<span id="cb5-16"><a href=""></a>        auxiliar_esq.append(valor)</span>
-<span id="cb5-17"><a href=""></a></span>
-<span id="cb5-18"><a href=""></a>        <span class="cf">if</span> valor <span class="op">==</span> alvo:</span>
-<span id="cb5-19"><a href=""></a>            encontrado <span class="op">=</span> <span class="ss">f"O valor está no índice </span><span class="sc">{</span>esquerda<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb5-20"><a href=""></a>            <span class="cf">break</span></span>
-<span id="cb5-21"><a href=""></a></span>
-<span id="cb5-22"><a href=""></a>        esquerda <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb5-23"><a href=""></a></span>
-<span id="cb5-24"><a href=""></a>        <span class="co"># Verificar se ainda existem elementos</span></span>
-<span id="cb5-25"><a href=""></a>        <span class="cf">if</span> <span class="bu">len</span>(deques) <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb5-26"><a href=""></a>            <span class="cf">break</span></span>
-<span id="cb5-27"><a href=""></a></span>
-<span id="cb5-28"><a href=""></a>        <span class="co"># Busca pela direita</span></span>
-<span id="cb5-29"><a href=""></a>        valor <span class="op">=</span> deques.pop()</span>
-<span id="cb5-30"><a href=""></a>        auxiliar_dir.append(valor)</span>
-<span id="cb5-31"><a href=""></a></span>
-<span id="cb5-32"><a href=""></a>        <span class="cf">if</span> valor <span class="op">==</span> alvo:</span>
-<span id="cb5-33"><a href=""></a>            encontrado <span class="op">=</span> <span class="ss">f"O valor está no índice </span><span class="sc">{</span>direita<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb5-34"><a href=""></a>            <span class="cf">break</span></span>
-<span id="cb5-35"><a href=""></a></span>
-<span id="cb5-36"><a href=""></a>        direita <span class="op">-=</span> <span class="dv">1</span></span>
-<span id="cb5-37"><a href=""></a></span>
-<span id="cb5-38"><a href=""></a>    <span class="co"># Restaurar a extremidade esquerda</span></span>
-<span id="cb5-39"><a href=""></a>    <span class="cf">while</span> <span class="bu">len</span>(auxiliar_esq) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb5-40"><a href=""></a>        deques.appendleft(auxiliar_esq.pop())</span>
-<span id="cb5-41"><a href=""></a></span>
-<span id="cb5-42"><a href=""></a>    <span class="co"># Restaurar a extremidade direita</span></span>
-<span id="cb5-43"><a href=""></a>    <span class="cf">while</span> <span class="bu">len</span>(auxiliar_dir) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb5-44"><a href=""></a>        deques.append(auxiliar_dir.pop())</span>
-<span id="cb5-45"><a href=""></a></span>
-<span id="cb5-46"><a href=""></a>    <span class="cf">return</span> encontrado</span>
-<span id="cb5-47"><a href=""></a></span>
-<span id="cb5-48"><a href=""></a></span>
-<span id="cb5-49"><a href=""></a>numeros <span class="op">=</span> deque([<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>])</span>
-<span id="cb5-50"><a href=""></a><span class="bu">print</span>(buscar_deque(numeros, <span class="dv">30</span>))  </span>
-<span id="cb5-51"><a href=""></a><span class="bu">print</span>(numeros)                    </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>O percurso é <strong>O(n)</strong> e não altera o deque. O índice retornado é contado a partir do início.</p>
-</section>
-<section class="slide level2">
-
-<h3 id="custo-da-busca-linear">Custo da Busca Linear</h3>
-<table>
-<thead>
-<tr class="header">
-<th>Estrutura</th>
-<th>Como percorrer sem perder os dados</th>
-<th>Custo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Lista</td>
-<td>Percorrer os índices/valores</td>
-<td>O(n)</td>
-</tr>
-<tr class="even">
-<td>Pilha</td>
-<td>Desempilhar para uma auxiliar e restaurar</td>
-<td>O(n)</td>
-</tr>
-<tr class="odd">
-<td>Fila</td>
-<td>Retirar da frente e recolocar no final</td>
-<td>O(n)</td>
-</tr>
-<tr class="even">
-<td>Deque</td>
-<td>Percorrer os valores</td>
-<td>O(n)</td>
-</tr>
-</tbody>
-</table>
-<p>O custo é linear nas quatro estruturas. O modo de percorrer precisa respeitar as operações que cada estrutura oferece.</p>
-</section></section>
 <section>
 <section id="busca-binária" class="title-slide slide level1 center">
 <h1>Busca binária</h1>
 
 </section>
+<section id="porque-usar-a-busca-binária" class="slide level2">
+<h2>Porque usar a busca binária ?</h2>
+<p><br></p>
+<div class="fragment">
+<p><strong>Pergunta 1:</strong> Será que existe uma forma mais eficiente de buscar um determinado valor em uma estrutura de dados do que percorrer toda a estrutura ?</p>
+</div>
+<p><br></p>
+<div class="fragment">
+<p><strong>Pergunta 2:</strong> Será que conseguimos ter algum ganho de eficiência se ordenarmos a estrutura de dados ?</p>
+</div>
+<p><br></p>
+<div class="fragment">
+<p>Essas são as principais motivações para utilizar o que chamamos de <strong>busca binária</strong>.</p>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="qual-a-ideia-da-busca-binária">Qual a ideia da Busca Binária ?</h3>
+<p><br></p>
+<ul>
+<li>Buscar ordenar os dados para facilitar a comparação dos valores na estrutura de dados.</li>
+</ul>
+<p><br></p>
+<ul>
+<li>Reduzir a complexidade da busca de valores</li>
+</ul>
+</section>
+<section id="exemplo-de-busca-binária" class="slide level2">
+<h2>Exemplo de Busca binária</h2>
+
+<img data-src="figuras/busca_binaria_direita.png" style="width:100.0%" class="r-stretch"></section>
+<section id="exemplo-de-busca-binária-1" class="slide level2">
+<h2>Exemplo de Busca binária</h2>
+
+<img data-src="figuras/busca_binaria_esquerda.png" style="width:100.0%" class="r-stretch"></section>
 <section class="slide level2 scrollable">
 
-<h3 id="quando-ela-pode-ser-usada">Quando ela pode ser usada?</h3>
-<p><br></p>
-<p>A busca binária descarta metade do intervalo de busca a cada comparação. Para obter custo <strong>O(log n)</strong>, são necessárias duas condições:</p>
+<h3 id="quando-usar-a-busca-binária">Quando usar a Busca Binária ?</h3>
+<p><br> ::: fragment - A busca binária descarta metade do intervalo de busca a cada comparação. Dessa forma, buscamos reduzir drásticamente a complexidade da busca de valores em estruturas de dados ordenadas. :::</p>
+<div class="fragment">
+<ul>
+<li>Para obter custo <strong>O(log n)</strong>, são necessárias duas condições:</li>
+</ul>
 <ol type="1">
-<li>os valores precisam estar <strong>ordenados</strong> segundo o mesmo critério da comparação;</li>
+<li>Os valores precisam estar <strong>ordenados</strong> segundo o mesmo critério da comparação;</li>
 <li>precisamos acessar o elemento do meio diretamente em <strong>O(1)</strong>.</li>
 </ol>
-<p>Ela não substitui a busca linear em qualquer estrutura: o modo de acesso aos elementos também importa.</p>
+</div>
+<p><br></p>
+<div class="fragment">
+<p><strong>Observação:</strong> Ela não substitui a busca linear em qualquer estrutura: o modo de acesso aos elementos também importa.</p>
+</div>
+</section>
+<section class="slide level2 scrollable">
+
+<h3 id="algoritmo-da-busca-binária">Algoritmo da Busca Binária</h3>
+<p><br></p>
+<ol type="1">
+<li><p>Comece com a lista ordenada inteira como intervalo de busca.</p></li>
+<li><p>Encontre o elemento que está no meio desse intervalo.</p></li>
+<li><p>Compare o elemento do meio com o valor procurado:</p>
+<ul>
+<li>Se forem iguais, o valor foi encontrado.</li>
+<li>Se o valor procurado for maior, continue a busca na metade à direita.</li>
+<li>Se for menor, continue na metade à esquerda.</li>
+</ul></li>
+<li><p>Repita o processo com a metade escolhida, até encontrar o valor.</p></li>
+<li><p>Se o intervalo ficar vazio, o valor não está na lista.</p></li>
+</ol>
 </section>
 <section class="slide level2">
 
 <h3 id="busca-binária-em-uma-lista-ordenada">Busca binária em uma lista ordenada</h3>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="kw">def</span> busca_binaria(valores, alvo):</span>
-<span id="cb6-2"><a href=""></a>    inicio <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb6-3"><a href=""></a>    fim <span class="op">=</span> <span class="bu">len</span>(valores) <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb6-4"><a href=""></a></span>
-<span id="cb6-5"><a href=""></a>    <span class="cf">while</span> inicio <span class="op">&lt;=</span> fim:</span>
-<span id="cb6-6"><a href=""></a>        meio <span class="op">=</span> (inicio <span class="op">+</span> fim) <span class="op">//</span> <span class="dv">2</span></span>
-<span id="cb6-7"><a href=""></a></span>
-<span id="cb6-8"><a href=""></a>        <span class="cf">if</span> valores[meio] <span class="op">==</span> alvo:</span>
-<span id="cb6-9"><a href=""></a>            <span class="cf">return</span> meio</span>
-<span id="cb6-10"><a href=""></a>        <span class="cf">elif</span> valores[meio] <span class="op">&lt;</span> alvo:</span>
-<span id="cb6-11"><a href=""></a>            inicio <span class="op">=</span> meio <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb6-12"><a href=""></a>        <span class="cf">else</span>:</span>
-<span id="cb6-13"><a href=""></a>            fim <span class="op">=</span> meio <span class="op">-</span> <span class="dv">1</span></span>
-<span id="cb6-14"><a href=""></a></span>
-<span id="cb6-15"><a href=""></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span></span>
-<span id="cb6-16"><a href=""></a></span>
-<span id="cb6-17"><a href=""></a></span>
-<span id="cb6-18"><a href=""></a>numeros <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">17</span>, <span class="dv">23</span>, <span class="dv">31</span>, <span class="dv">42</span>, <span class="dv">56</span>, <span class="dv">71</span>]</span>
-<span id="cb6-19"><a href=""></a><span class="bu">print</span>(busca_binaria(numeros, <span class="dv">31</span>))  <span class="co"># 5</span></span>
-<span id="cb6-20"><a href=""></a><span class="bu">print</span>(busca_binaria(numeros, <span class="dv">25</span>))  <span class="co"># -1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Esta função devolve um índice de ocorrência. Se houver valores repetidos, não há garantia de que será a primeira ocorrência.</p>
+<p><br></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a><span class="kw">def</span> busca_binaria(valores, alvo):</span>
+<span id="cb1-2"><a href=""></a>    inicio <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-3"><a href=""></a>    fim <span class="op">=</span> <span class="bu">len</span>(valores) <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb1-4"><a href=""></a></span>
+<span id="cb1-5"><a href=""></a>    <span class="cf">while</span> inicio <span class="op">&lt;=</span> fim:</span>
+<span id="cb1-6"><a href=""></a>        meio <span class="op">=</span> (inicio <span class="op">+</span> fim) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb1-7"><a href=""></a></span>
+<span id="cb1-8"><a href=""></a>        <span class="cf">if</span> valores[meio] <span class="op">==</span> alvo:</span>
+<span id="cb1-9"><a href=""></a>            <span class="cf">return</span> meio</span>
+<span id="cb1-10"><a href=""></a>        <span class="cf">elif</span> valores[meio] <span class="op">&lt;</span> alvo:</span>
+<span id="cb1-11"><a href=""></a>            inicio <span class="op">=</span> meio <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-12"><a href=""></a>        <span class="cf">else</span>:</span>
+<span id="cb1-13"><a href=""></a>            fim <span class="op">=</span> meio <span class="op">-</span> <span class="dv">1</span></span>
+<span id="cb1-14"><a href=""></a></span>
+<span id="cb1-15"><a href=""></a>    <span class="cf">return</span> <span class="st">"Valor não encontrado"</span> </span>
+<span id="cb1-16"><a href=""></a></span>
+<span id="cb1-17"><a href=""></a><span class="co">## aplicando a funcao</span></span>
+<span id="cb1-18"><a href=""></a>numeros <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">17</span>, <span class="dv">23</span>, <span class="dv">31</span>]</span>
+<span id="cb1-19"><a href=""></a><span class="bu">print</span>(busca_binaria(numeros, <span class="dv">31</span>)) </span>
+<span id="cb1-20"><a href=""></a><span class="bu">print</span>(busca_binaria(numeros, <span class="dv">55</span>)) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section class="slide level2">
 
 <h3 id="acompanhando-a-busca-binária">Acompanhando a busca binária</h3>
+<p><br></p>
+<div class="fragment">
 <p>Para procurar <code>31</code> em <code>[3, 8, 12, 17, 23, 31, 42, 56, 71]</code>:</p>
+</div>
+<p><br></p>
 <table>
 <thead>
 <tr class="header">
@@ -690,40 +556,56 @@ Professor: Pedro M. Almeida-Junior
 </tr>
 </tbody>
 </table>
+<p><br></p>
 <p>Em cada passo, eliminamos metade das posições restantes. O custo é <strong>O(log n)</strong> comparações e <strong>O(1)</strong> espaço extra.</p>
 </section>
 <section class="slide level2">
 
 <h3 id="busca-binária-em-uma-pilha">Busca binária em uma pilha?</h3>
+<p><br></p>
+<div class="fragment">
 <p><strong>Não diretamente, pela interface de pilha.</strong> Mesmo que os valores estejam ordenados, a pilha só permite acessar o topo; não podemos consultar o elemento do meio sem retirar os elementos acima dele.</p>
+</div>
+<div class="fragment">
 <ul>
 <li>Desempilhar e usar uma pilha auxiliar permite buscar, mas o percurso continua <strong>O(n)</strong>.</li>
 <li>Copiar os valores para uma lista e então aplicar busca binária custa <strong>O(n)</strong> pela cópia, além da busca <strong>O(log n)</strong>.</li>
 </ul>
-<p>Se a implementação interna permitir acesso por índice, é possível usar busca binária nessa representação, mas isso deixa de ser uma busca baseada apenas na interface abstrata de pilha.</p>
+</div>
 </section>
 <section class="slide level2">
 
 <h3 id="busca-binária-em-uma-fila">Busca binária em uma fila?</h3>
+<p><br></p>
+<div class="fragment">
 <p><strong>Não diretamente, pela interface de fila.</strong> A fila dá acesso à frente, não ao elemento do meio. A ordenação, por si só, não permite descartar metade dos elementos com acesso eficiente.</p>
+</div>
+<div class="fragment">
 <ul>
 <li>Para localizar um valor respeitando FIFO, percorremos a fila em <strong>O(n)</strong>, como na busca linear.</li>
 <li>Converter os elementos para uma lista custa <strong>O(n)</strong>; depois disso, a busca binária custa <strong>O(log n)</strong>. O custo total continua <strong>O(n)</strong>.</li>
 </ul>
+</div>
 </section>
 <section class="slide level2">
 
 <h3 id="busca-binária-em-um-deque">Busca binária em um deque?</h3>
+<p><br></p>
+<div class="fragment">
 <p>O deque permite acessar as duas extremidades, mas isso não significa que o acesso ao meio seja <strong>O(1)</strong>. Em Python, o acesso por índice no meio de um <code>collections.deque</code> é <strong>O(n)</strong>.</p>
+</div>
+<div class="fragment">
 <ul>
 <li>A busca linear por percurso custa <strong>O(n)</strong>.</li>
 <li>Aplicar a lógica da busca binária usando índices no deque não garante <strong>O(log n)</strong>: cada acesso ao meio também pode custar <strong>O(n)</strong>.</li>
 <li>Converter para lista custa <strong>O(n)</strong>; somada à busca binária, a operação completa continua <strong>O(n)</strong>.</li>
 </ul>
+</div>
 </section>
 <section class="slide level2">
 
 <h3 id="qual-busca-escolher">Qual busca escolher?</h3>
+<p><br></p>
 <table>
 <colgroup>
 <col style="width: 50%">
@@ -754,19 +636,19 @@ Professor: Pedro M. Almeida-Junior
 </tr>
 </tbody>
 </table>
+<p><br></p>
 <p>Antes de escolher um algoritmo, verifique tanto a organização dos dados quanto as operações que a estrutura disponibiliza. Ordenar ou converter os dados também tem custo e deve entrar na análise.</p>
 </section>
 <section class="slide level2 scrollable">
 
 <h3 id="exercício">Exercício</h3>
-<p>Considere os valores <code>[4, 9, 15, 21, 28, 36, 44]</code>.</p>
+<p><br></p>
+<p>Considere os valores <code>[4, 9, 15, 21, 28, 36, 44, 47,53,56,77]</code>.</p>
 <ol type="1">
-<li>Escreva o percurso da busca linear pelo valor <code>21</code>.</li>
-<li>Acompanhe a busca binária pelo valor <code>21</code>, registrando início, fim e meio a cada passo.</li>
+<li>Escreva o percurso da busca linear pelo valor <code>21</code> e acompanhe a busca binária pelo valor <code>21</code>, registrando início, fim e meio a cada passo.</li>
 <li>O que deve mudar se a lista não estiver ordenada?</li>
 <li>Explique por que converter uma fila para lista antes de buscar não torna o custo total <strong>O(log n)</strong>.</li>
 </ol>
-<p><strong>Desafio:</strong> adapte a busca linear para devolver todas as posições de um valor repetido em uma lista.</p>
 <div class="quarto-auto-generated-content">
 <p><img src="Marca_UEPB.png" class="slide-logo"></p>
 <div class="footer footer-default">
